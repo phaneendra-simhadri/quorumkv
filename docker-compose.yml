@@ -1,0 +1,27 @@
+# Three nodes. Any of them answers on http://localhost:8001, 8002 or 8003.
+x-node: &node
+  build: .
+  image: quorumkv
+  restart: on-failure
+
+services:
+  node1:
+    <<: *node
+    command: ["node", "--id", "1", "--data", "/data", "--members", "1=node1:9000:8000,2=node2:9000:8000,3=node3:9000:8000"]
+    ports: ["127.0.0.1:8001:8000"]
+    volumes: ["data1:/data"]
+  node2:
+    <<: *node
+    command: ["node", "--id", "2", "--data", "/data", "--members", "1=node1:9000:8000,2=node2:9000:8000,3=node3:9000:8000"]
+    ports: ["127.0.0.1:8002:8000"]
+    volumes: ["data2:/data"]
+  node3:
+    <<: *node
+    command: ["node", "--id", "3", "--data", "/data", "--members", "1=node1:9000:8000,2=node2:9000:8000,3=node3:9000:8000"]
+    ports: ["127.0.0.1:8003:8000"]
+    volumes: ["data3:/data"]
+
+volumes:
+  data1:
+  data2:
+  data3:
